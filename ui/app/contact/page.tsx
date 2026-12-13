@@ -15,11 +15,9 @@
 
 import Script from 'next/script'
 import { useState } from 'react';
-import { Mail, Copy, Check, Phone, PhoneCall } from 'lucide-react';
-import Address from '@/components/Address'
+import { Mail, Copy, Check } from 'lucide-react';
 
 const EMAIL = 'info@takeoffs360.com';
-const PHONE = '+1 (267) 718 3770';
 const API_URL = 'https://api.staticforms.dev/submit';
 const API_KEY = 'sf_8mjh00l3g2id8lj5lk8l28al';
 const API_KEY_FIELD = 'apiKey';
@@ -30,7 +28,6 @@ export default function ContactForm() {
   // We keep the visible widget in the form; no dynamic script injection needed here.
   const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [copiedPhone, setCopiedPhone] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [statusType, setStatusType] = useState<'error' | 'success' | null>(null);
   const [sent, setSent] = useState(false);
@@ -44,17 +41,6 @@ export default function ContactForm() {
     } catch (err) {
       console.error('Copy failed', err);
       setCopied(false);
-    }
-  };
-
-  const copyPhone = async () => {
-    try {
-      await navigator.clipboard.writeText(PHONE);
-      setCopiedPhone(true);
-      setTimeout(() => setCopiedPhone(false), 2000);
-    } catch (err) {
-      console.error('Copy phone failed', err);
-      setCopiedPhone(false);
     }
   };
 
@@ -106,23 +92,6 @@ export default function ContactForm() {
       // Honeypot check
       if (payload.botcheck) {
         setStatusMessage('Bad submission');
-        setStatusType('error');
-        setSubmitting(false);
-        return;
-      }
-
-      // Require phone (email is optional). Basic phone normalization/format check.
-      const phoneRaw = payload.phone ? String(payload.phone).trim() : '';
-      if (!phoneRaw) {
-        setStatusMessage('Please provide a phone number.');
-        setStatusType('error');
-        setSubmitting(false);
-        return;
-      }
-      // Normalize: keep digits only and ensure a reasonable length (7-15 digits)
-      const digits = phoneRaw.replace(/\D/g, '');
-      if (digits.length < 7 || digits.length > 15) {
-        setStatusMessage('Please enter a valid phone number.');
         setStatusType('error');
         setSubmitting(false);
         return;
@@ -199,9 +168,7 @@ export default function ContactForm() {
         {/* Contact Information */}
         <div className="max-w-2xl mx-auto md:mx-0 md:max-w-none">
           <div className="md:flex md:items-stretch md:gap-6">
-            {/* Left: Email and Phone stacked vertically */}
-            <div className="flex-1 space-y-4">
-              {/* Email */}
+            <div className="flex-1">
               <div className="bg-white/70 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-white/20">
                 <div className="flex items-start gap-3">
                   <div className="p-2 bg-gradient-to-br from-amber-400 to-amber-600 rounded-lg shadow-md mt-0.5">
@@ -229,51 +196,7 @@ export default function ContactForm() {
                   </div>
                 </div>
               </div>
-
-              {/* Phone */}
-              <div className="bg-white/70 backdrop-blur-sm p-4 rounded-lg shadow-sm border border-white/20">
-                <div className="flex items-start gap-3">
-                  <div className="p-2 bg-gradient-to-br from-amber-400 to-amber-600 rounded-lg shadow-md mt-0.5">
-                    <Phone className="h-4 w-4 text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="text-base font-semibold text-slate-800">Call Us</div>
-                    <div className="mt-1">
-                      <div className="flex items-center gap-2">
-                        <div className="text-slate-800 text-base font-medium">{PHONE}</div>
-                        <span
-                          role="button"
-                          tabIndex={0}
-                          onClick={copyPhone}
-                          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyPhone(); } }}
-                          aria-label="Copy phone to clipboard"
-                          className="inline-flex items-center justify-center h-6 w-6 rounded text-slate-600 hover:bg-slate-100 cursor-pointer"
-                        >
-                          {copiedPhone ? (
-                            <Check className="h-4 w-4 text-amber-500" />
-                          ) : (
-                            <Copy className="h-4 w-4" />
-                          )}
-                        </span>
-                      </div>
-                      <div className="mt-2">
-                        <a
-                          href={`tel:${PHONE}`}
-                          aria-label={`Call ${PHONE}`}
-                          className="inline-flex items-center justify-center h-7 px-3 rounded bg-amber-50 text-amber-600 border border-amber-100 hover:bg-amber-100 text-sm gap-2"
-                        >
-                          <PhoneCall className="h-4 w-4" />
-                          <span>Call Now</span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
-
-            {/* Right: Address (shown only on md+) */}
-            <Address />
           </div>
         </div>
 
@@ -300,13 +223,8 @@ export default function ContactForm() {
             </div>
 
             <div>
-              <label className="block text-base font-medium text-zinc-700 mb-1" htmlFor="phone">Phone</label>
-              <input id="phone" name="phone" type="tel" required onChange={() => { setStatusMessage(null); setStatusType(null); }} className="w-full rounded border border-zinc-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-300" />
-            </div>
-
-            <div>
               <label className="block text-base font-medium text-zinc-700 mb-1" htmlFor="email">Email</label>
-              <input id="email" name="email" type="email" placeholder="optional" onChange={() => { setStatusMessage(null); setStatusType(null); }} className="w-full rounded border border-zinc-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-300" />
+              <input id="email" name="email" type="email" required onChange={() => { setStatusMessage(null); setStatusType(null); }} className="w-full rounded border border-zinc-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-300" />
             </div>
 
 

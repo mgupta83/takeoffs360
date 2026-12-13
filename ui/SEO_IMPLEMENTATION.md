@@ -62,9 +62,9 @@ Key phrases to naturally incorporate:
 - Industry insights and tips
 
 ### 6. **Local SEO** (If applicable)
-- Add your business address and phone
-- Get listed on Google Business Profile
-- Ensure NAP consistency (Name, Address, Phone)
+- Keep contact information limited to email
+- Get listed on Google Business Profile when appropriate
+- Ensure Name and email information are consistent
 
 ### 7. **Technical SEO Checklist**
 - ✅ Mobile-responsive design
@@ -104,9 +104,7 @@ Added:
    - Request URL inspection for homepage
 
 2. **Fix Contact Information** (30 minutes)
-   - Update phone number in schema.ts
    - Update email address in schema.ts
-   - Add physical address if you have one
 
 3. **Speed Optimization** (1-2 hours)
    - Test at pagespeed.web.dev

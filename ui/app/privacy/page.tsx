@@ -25,7 +25,6 @@ export default function Privacy() {
           <ul className="text-slate-600 mb-6 ml-6 list-disc">
             <li>Name</li>
             <li>Email address</li>
-            <li>Phone number</li>
             <li>Project or inquiry details</li>
           </ul>
 
@@ -118,7 +117,6 @@ export default function Privacy() {
           <div className="bg-slate-50 p-6 rounded-lg">
             <h3 className="text-lg font-semibold text-slate-800 mb-3">Contact Information:</h3>
             <p className="text-slate-600 mb-2">📧 <a href="mailto:info@takeoffs360.com" className="text-amber-600 hover:text-amber-700">info@takeoffs360.com</a></p>
-            <p className="text-slate-600">🏢 Takeoffs360 LLC, Pennsylvania, USA</p>
           </div>
         </div>
       </div>

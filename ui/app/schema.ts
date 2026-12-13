@@ -13,16 +13,7 @@ export const organizationSchema = {
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'Customer Service',
-    telephone: '+1-267-718-3770',
     email: 'info@takeoffs360.com',
-  },
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Takeoffs360 LLC, 325 Sentry Parkway E, STE 301 PMB 1061',
-    addressLocality: 'Bluebell',
-    addressRegion: 'PA',
-    postalCode: '19422',
-    addressCountry: 'US',
   },
 };
 
@@ -33,17 +24,8 @@ export const localBusinessSchema = {
   image: 'https://takeoffs360.com/logo.png',
   description: 'Construction quantity takeoff services for contractors and builders',
   url: 'https://takeoffs360.com',
-  telephone: '+1-267-718-3770',
   email: 'info@takeoffs360.com',
   priceRange: '$',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'Takeoffs360 LLC, 325 Sentry Parkway E, STE 301 PMB 1061',
-    addressLocality: 'Bluebell',
-    addressRegion: 'PA',
-    postalCode: '19422',
-    addressCountry: 'US',
-  },
 };
 
 export const serviceSchema = {
